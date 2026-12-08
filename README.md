@@ -1,37 +1,42 @@
-# cn-academic-paper-layout
+# cn-academic-paper-skills
 
-A reusable Antigravity / Agent Skill for formatting Chinese academic papers (`.docx`) with publication-grade OpenXML typography.
+A paired collection of reusable Agent Skills covering the complete Chinese academic course-paper workflow—from bilingual source research and anti-fabrication drafting to publication-grade `.docx` OpenXML typesetting.
 
-## Features
+## Skills Included
 
-- **Fonts**: `宋体` (East Asian) + `Times New Roman` (ASCII / Latin / digits)
-- **Fullwidth Chinese Quotation Marks**: Explicitly locks `“”‘’` to fullwidth `宋体` (`hint="eastAsia"`) in Chinese prose (including embedded English terms per GB/T 15834)
-- **Standard Hierarchy**:
-  - Title: `18pt` (小二号) bold, centered
-  - Subtitle: `15pt` (小三号) bold, centered
-  - H1 / `附录` / `参考文献`: `14pt` (四号) bold, left-aligned
-  - H2: `12pt` (小四号) bold, left-aligned
-  - H3 / Body / Abstract / Keywords: `12pt` (小四号), 1.5x line spacing, 2-char first-line indent
-  - References: `10.5pt` (五号), split into individual hanging-indent entries, left-aligned
-- **Citations & Audit**: Converts in-text `[n]` markers to superscript and verifies `[1]–[N]` sequential correspondence against the reference list
-- **Lossless Appendix Photos**: Embeds original image bytes (`ZIP_STORED`) before `参考文献` with proportional A4 scaling and centered `附图 N` captions
+| Skill | Stage | Purpose |
+| :--- | :--- | :--- |
+| [`cn-academic-paper-writer`](./cn-academic-paper-writer) | **1. Research & Draft** | 5-step topic exploration, bilingual source retrieval, secondary verification gate, outline & word budget, and GB/T 7714 full paper drafting. |
+| [`cn-academic-paper-layout`](./cn-academic-paper-layout) | **2. Typeset** | Publication-grade `.docx` OpenXML formatter (`宋体` + `Times New Roman`, fullwidth `“”‘’`, superscript `[n]`, citation consistency audit, split hanging-indent references, and lossless appendix photos). |
+
+## Pairing Workflow
+
+1. **Research & Draft (`cn-academic-paper-writer`)**: Explore topics, verify bilingual sources, approve the outline, and generate the complete Markdown paper with sequential `[1]–[N]` citations and GB/T 7714 references.
+2. **Typeset (`cn-academic-paper-layout`)**: Convert to `.docx` and run `cn-academic-paper-layout/scripts/format_paper.py` for publication-grade typography, fullwidth Chinese quotation marks, citation auditing, and lossless appendix image layout.
+
+## Repository Structure
+
+```text
+cn-academic-paper-skills/
+├── README.md
+├── cn-academic-paper-writer/
+│   ├── SKILL.md
+│   └── README.md
+└── cn-academic-paper-layout/
+    ├── SKILL.md
+    ├── README.md
+    └── scripts/
+        └── format_paper.py
+```
 
 ## Installation
 
-Clone or copy this folder into your global skills directory:
+Install either skill individually (or both) by copying the desired skill folder into your agent's global skills directory (`~/.agents/skills/`):
 
 ```bash
-~/.agents/skills/cn-academic-paper-layout/
-```
+# Install layout skill
+cp -r cn-academic-paper-layout ~/.agents/skills/
 
-## Usage
-
-```bash
-python3 scripts/format_paper.py input.docx output.docx
-```
-
-With optional appendix images (`images.json`):
-
-```bash
-python3 scripts/format_paper.py input.docx output.docx --images-json images.json
+# Install writer skill (optional, or import SKILL.md into Gemini / another agent)
+cp -r cn-academic-paper-writer ~/.agents/skills/
 ```
